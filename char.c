@@ -54,8 +54,6 @@ static char *Char_str(CharClass *this)
 
 static Object *Char_add(const Object *this1, const Object *this2)
 {
-    printf ("a: %d\n", ((CharClass *)this1)->x);
-    printf("b: %d\n", ((CharClass *)this2)->x);
     return new(Char, ((CharClass *)this1)->x + ((CharClass *)this2)->x);
 }
 
