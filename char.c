@@ -20,7 +20,7 @@ static void Char_ctor(CharClass *this, va_list *args)
     if (this == NULL || args == NULL) {
         raise("error");
     }
-    this->x = va_arg(*args, char);
+    this->x = va_arg(*args, int);
 }
 
 static void Char_dtor(CharClass *this)
@@ -32,7 +32,7 @@ static void create_p(CharClass *this, char *buffer)
     char temp[32];
 
     strcpy(buffer, "<Char (");
-    sprCharf(temp, "%d", this->x);
+    sprintf(temp, "%c", this->x);
     strcat(buffer, temp);
     strcat(buffer, ")>");
 }
@@ -54,6 +54,8 @@ static char *Char_str(CharClass *this)
 
 static Object *Char_add(const Object *this1, const Object *this2)
 {
+    printf ("a: %d\n", ((CharClass *)this1)->x);
+    printf("b: %d\n", ((CharClass *)this2)->x);
     return new(Char, ((CharClass *)this1)->x + ((CharClass *)this2)->x);
 }
 

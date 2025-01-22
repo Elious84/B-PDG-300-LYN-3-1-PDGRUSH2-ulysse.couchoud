@@ -67,9 +67,6 @@ static Object *Float_mul(const Object *this1, const Object *this2)
     float a = ((FloatClass *)this1)->x;
     float b = ((FloatClass *)this2)->x;
 
-    printf("a : %f\n", a);
-    printf("b : %f\n", b);
-
     return new(Float, a * b);
 }
 
