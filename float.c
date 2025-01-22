@@ -69,6 +69,10 @@ static Object *Float_mul(const Object *this1, const Object *this2)
 
 static Object *Float_div(const Object *this1, const Object *this2)
 {
+    if (((FloatClass *)this2)->x == 0) {
+        raise("Division by zero");
+        return NULL;
+    }
     return new(Float, ((FloatClass *)this1)->x / ((FloatClass *)this2)->x);
 }
 

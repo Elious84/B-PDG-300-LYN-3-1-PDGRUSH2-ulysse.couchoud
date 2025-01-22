@@ -69,6 +69,10 @@ static Object *Char_mul(const Object *this1, const Object *this2)
 
 static Object *Char_div(const Object *this1, const Object *this2)
 {
+    if (((CharClass *)this2)->x == 0) {
+        raise("error");
+        return NULL;
+    }
     return new(Char, ((CharClass *)this1)->x / ((CharClass *)this2)->x);
 }
 

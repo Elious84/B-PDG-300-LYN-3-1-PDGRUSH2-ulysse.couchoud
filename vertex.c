@@ -78,6 +78,10 @@ static Object *Vertex_mul(const Object *this1, const Object *this2)
 
 static Object *Vertex_div(const Object *this1, const Object *this2)
 {
+    if (((VertexClass *)this2)->x == 0 || ((VertexClass *)this2)->y == 0 || ((VertexClass *)this2)->z == 0) {
+        raise("Division by zero");
+        return NULL;
+    }
     return new(Vertex, ((VertexClass *)this1)->x / ((VertexClass *)this2)->x, ((VertexClass *)this1)->y / ((VertexClass *)this2)->y, ((VertexClass *)this1)->z / ((VertexClass *)this2)->z);
 }
 

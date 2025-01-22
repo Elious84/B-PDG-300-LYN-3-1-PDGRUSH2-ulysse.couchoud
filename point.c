@@ -73,6 +73,10 @@ static Object *Point_mul(const Object *this1, const Object *this2)
 
 static Object *Point_div(const Object *this1, const Object *this2)
 {
+    if (((PointClass *)this2)->x == 0 || ((PointClass *)this2)->y == 0) {
+        raise("error");
+        return NULL;
+    }
     return new(Point, ((PointClass *)this1)->x / ((PointClass *)this2)->x, ((PointClass *)this1)->y / ((PointClass *)this2)->y);
 }
 
