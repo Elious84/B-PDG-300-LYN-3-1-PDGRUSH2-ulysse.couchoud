@@ -100,11 +100,11 @@ static const CharClass _description = {
         .__str__ = (to_string_t)&Char_str,    /* Implement this method for exercice 02 */
         .__add__ = (binary_operator_t)&Char_add,    /* Implement this method for exercice 03 */
         .__sub__ = (binary_operator_t)&Char_sub,    /* Implement this method for exercice 03 */
-        .__mul__ = NULL,
-        .__div__ = NULL,
-        .__eq__ = NULL,
-        .__gt__ = NULL,
-        .__lt__ = NULL
+        .__mul__ = (binary_operator_t)&Char_mul,
+        .__div__ = (binary_operator_t)&Char_div,
+        .__eq__ = (binary_comparator_t)&Char_eq,
+        .__gt__ = (binary_comparator_t)&Char_gt,
+        .__lt__ = (binary_comparator_t)&Char_lt
     },
     .x = 0
 };

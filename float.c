@@ -100,11 +100,11 @@ static const FloatClass _description = {
         .__str__ = (to_string_t)&Float_str,    /* Implement this method for exercice 02 */
         .__add__ = (binary_operator_t)&Float_add,    /* Implement this method for exercice 03 */
         .__sub__ = (binary_operator_t)&Float_sub,    /* Implement this method for exercice 03 */
-        .__mul__ = NULL,
-        .__div__ = NULL,
-        .__eq__ = NULL,
-        .__gt__ = NULL,
-        .__lt__ = NULL
+        .__mul__ = (binary_operator_t)&Float_mul,
+        .__div__ = (binary_operator_t)&Float_div,
+        .__eq__ = (binary_comparator_t)&Float_eq,
+        .__gt__ = (binary_comparator_t)&Float_gt,
+        .__lt__ = (binary_comparator_t)&Float_lt
     },
     .x = 0
 };
