@@ -7,6 +7,8 @@
 
 #include <stdlib.h>
 #include <stdarg.h>
+#include <string.h>
+#include "object.h"
 #include "raise.h"
 #include "array.h"
 #include "new.h"
@@ -138,7 +140,17 @@ static Object   *Array_getitem(ArrayClass *this, ...)
 
 static void     Array_setitem(ArrayClass *this, ...)
 {
-    /* Fill this function for exercice 05 */
+
+    va_list ap;
+    va_start(ap, this);
+    size_t index = va_arg(ap, size_t);
+    size_t new_val = va_arg(ap, size_t);
+    va_end(ap);
+
+    if (index >= this->_size)
+        raise("Out of range");
+    free(this->_tab[index]);
+    this->_tab[index] = (Object*)new_val;
 }
 
 static const ArrayClass   _descr = {
