@@ -16,20 +16,33 @@ typedef struct
 
 static void Point_ctor(PointClass *this, va_list *args)
 {
+    if (this == NULL || args == NULL) {
+        raise("error");
+    }
     this->x = va_arg(*args, int);
     this->y = va_arg(*args, int);
 }
 
 static void Point_dtor(PointClass *this)
 {
-   free(this);
 }
-
 
 static char *Point_str(PointClass *this) {
     // PointClass *obj = this;
     // printf(NULL, 0, "<Point (%d, %d)>", obj->x, obj->y) + 1;
     // printf(str, size, "<Point (%d, %d)>", obj->x, obj->y);
+
+    if (this == NULL) {
+        raise("eror");
+        return NULL;
+    }
+    char *buffer = malloc(128);
+    if (buffer == NULL) {
+        raise("error");
+        return NULL;
+    }
+    snprintf(buffer, 128, "<Point (%d, %d)>", this->x, this->y);
+    return buffer;
 }
 
 static const PointClass _description = {
@@ -38,7 +51,7 @@ static const PointClass _description = {
         .__name__ = "Point",
         .__ctor__ = (ctor_t)&Point_ctor,
         .__dtor__ = (dtor_t)&Point_dtor,
-        .__str__ = NULL,    /* Implement this method for exercice 02 */
+        .__str__ = (to_string_t)&Point_str,    /* Implement this method for exercice 02 */
         .__add__ = NULL,    /* Implement this method for exercice 03 */
         .__sub__ = NULL,    /* Implement this method for exercice 03 */
         .__mul__ = NULL,
