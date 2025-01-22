@@ -6,19 +6,20 @@
 */
 
 #include "array.h"
+#include "container.h"
 #include "int.h"
 #include "new.h"
 #include <stdio.h>
 
 int main(void)
 {
-    Object *array = new (Array, 1, Int, 23);
+    Object *array = new (Array, 26, Int, 23);
     Object *it = begin(array);
     Object *it_end = end(array);
 
     printf("array size: %zu\n", len(array));
     setitem(array, 5, 12);
-    setitem(array, 6, 13);
+    setitem(array, 6, 11);
     while (lt(it, it_end)) {
         printf("%s\n", str(getval(it)));
         incr(it);
