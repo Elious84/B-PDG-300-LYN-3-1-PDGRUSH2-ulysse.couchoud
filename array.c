@@ -60,9 +60,15 @@ static Object   *ArrayIterator_getval(ArrayIteratorClass *this)
     return (this->_array->_tab[this->_idx]);
 }
 
-static void     ArrayIterator_setval(ArrayIteratorClass *this, ...)
+static void ArrayIterator_setval(ArrayIteratorClass *this, ...)
 {
-    /* Fill this function for exercice 05 */
+    if (this->_idx >= this->_array->_size)
+        raise("Index out of range");
+    va_list args;
+    va_start(args, this);
+    Object *new_obj = va_new(this->_array->_type, &args);
+    this->_array->_tab[this->_idx] = new_obj;
+    va_end(args);
 }
 
 static const ArrayIteratorClass   ArrayIteratorDescr = {
