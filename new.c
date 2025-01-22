@@ -5,24 +5,60 @@
 ** new
 */
 
+
+
 #include "new.h"
 #include "object.h"
+#include "raise.h"
 #include <stdlib.h>
+#include <string.h>
 
 Object *new(const Class *class, ...)
 {
-    Class *new_class = malloc(class->__size__);
-    // va_list(infoArgs);
-    // va_start(infoArgs, class);
+    if (class == NULL || class->__size__ == 0) {
+        raise("error");
+        return NULL;
+    }
 
-    memcpy(new_class, class, class->__size__);
-    new_class->__ctor__(new_class, NULL);
-    return new_class;
+    va_list args;
+    va_start(args, class);
+    Object *obj = va_new(class, &args);
+    va_end(args);
+    return obj;
+}
+
+Object *va_new(const Class *class, va_list *ap)
+{
+    if (class == NULL || class->__size__ == 0) {
+        raise("error");
+        return NULL;
+    }
+
+    Class *temp = malloc(class->__size__);
+    if (temp == NULL) {
+        raise("error");
+        return NULL;
+    }
+
+    memcpy(temp, class, class->__size__);
+
+    if (class->__ctor__) {
+        class->__ctor__(temp, ap);
+    }
+    return temp;
 }
 
 void delete(Object *ptr)
 {
+    if (ptr == NULL) {
+        raise("error");
+        return;
+    }
+
     Class *del = ptr;
-    del->__dtor__(ptr);
+    if (del->__dtor__) {
+        del->__dtor__(ptr);
+    }
+
     free(ptr);
 }

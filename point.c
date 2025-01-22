@@ -16,15 +16,21 @@ typedef struct
 
 static void Point_ctor(PointClass *this, va_list *args)
 {
-    /* Fill this function for exercice 02 */
+    this->x = va_arg(*args, int);
+    this->y = va_arg(*args, int);
 }
 
 static void Point_dtor(PointClass *this)
 {
-    /* Fill this function for exercice 02 */
+   free(this);
 }
 
-// Create additional functions here
+
+static char *Point_str(PointClass *this) {
+    // PointClass *obj = this;
+    // printf(NULL, 0, "<Point (%d, %d)>", obj->x, obj->y) + 1;
+    // printf(str, size, "<Point (%d, %d)>", obj->x, obj->y);
+}
 
 static const PointClass _description = {
     {   /* Class struct */
