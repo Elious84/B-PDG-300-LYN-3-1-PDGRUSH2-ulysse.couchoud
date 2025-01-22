@@ -104,11 +104,11 @@ static const PointClass _description = {
         .__str__ = (to_string_t)&Point_str,    /* Implement this method for exercice 02 */
         .__add__ = (binary_operator_t)&Point_add,    /* Implement this method for exercice 03 */
         .__sub__ = (binary_operator_t)&Point_sub,    /* Implement this method for exercice 03 */
-        .__mul__ = NULL,
-        .__div__ = NULL,
-        .__eq__ = NULL,
-        .__gt__ = NULL,
-        .__lt__ = NULL
+        .__mul__ = (binary_operator_t)&Point_mul,
+        .__div__ = (binary_operator_t)&Point_div,
+        .__eq__ = (binary_comparator_t)&Point_eq,
+        .__gt__ = (binary_comparator_t)&Point_gt,
+        .__lt__ = (binary_comparator_t)&Point_lt
     },
     .x = 0,
     .y = 0

@@ -109,11 +109,11 @@ static const VertexClass _description = {
         .__str__ = (to_string_t )&Vertex_str,
         .__add__ = (binary_operator_t)&Vertex_add,
         .__sub__ = (binary_operator_t)&Vertex_sub,
-        .__mul__ = NULL,
-        .__div__ = NULL,
-        .__eq__ = NULL,
-        .__gt__ = NULL,
-        .__lt__ = NULL
+        .__mul__ = (binary_operator_t)&Vertex_mul,
+        .__div__ = (binary_operator_t)&Vertex_div,
+        .__eq__ = (binary_comparator_t)&Vertex_eq,
+        .__gt__ = (binary_comparator_t)&Vertex_gt,
+        .__lt__ = (binary_comparator_t)&Vertex_lt
     },
     .x = 0,
     .y = 0,
