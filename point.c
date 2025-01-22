@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include "point.h"
+#include "new.h"
 
 typedef struct
 {
@@ -26,7 +27,6 @@ static void Point_ctor(PointClass *this, va_list *args)
 static void Point_dtor(PointClass *this)
 {
 }
-
 
 void create_p(PointClass *this, char *buffer)
 {
@@ -56,6 +56,16 @@ static char *Point_str(PointClass *this)
     return buffer;
 }
 
+static Object *Point_add(const Object *this1, const Object *this2)
+{
+    return new(Point, ((PointClass *)this1)->x + ((PointClass *)this2)->x, ((PointClass *)this1)->y + ((PointClass *)this2)->y);
+}
+
+static Object *Point_sub(const Object *this1, const Object *this2)
+{
+    return new(Point, ((PointClass *)this1)->x - ((PointClass *)this2)->x, ((PointClass *)this1)->y - ((PointClass *)this2)->y);
+}
+
 static const PointClass _description = {
     {   /* Class struct */
         .__size__ = sizeof(PointClass),
@@ -63,8 +73,8 @@ static const PointClass _description = {
         .__ctor__ = (ctor_t)&Point_ctor,
         .__dtor__ = (dtor_t)&Point_dtor,
         .__str__ = (to_string_t)&Point_str,    /* Implement this method for exercice 02 */
-        .__add__ = NULL,    /* Implement this method for exercice 03 */
-        .__sub__ = NULL,    /* Implement this method for exercice 03 */
+        .__add__ = (binary_operator_t)&Point_add,    /* Implement this method for exercice 03 */
+        .__sub__ = (binary_operator_t)&Point_sub,    /* Implement this method for exercice 03 */
         .__mul__ = NULL,
         .__div__ = NULL,
         .__eq__ = NULL,
