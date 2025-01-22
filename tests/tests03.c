@@ -156,3 +156,105 @@ Test(IntOperations, subtraction)
     delete(p1);
     delete(p2);
 }
+
+Test(IntOperations, multiplication)
+{
+    Object *p1 = new(Int, 6);
+    Object *p2 = new(Int, 7);
+    Object *result_mul = multiplication(p1, p2);
+
+    cr_assert_not_null(result_mul, "multiplication result should not be NULL.");
+    cr_assert_str_eq(str(result_mul), "<Int (42)>", "Expected multiplication result to be '<Int (42)>' but got '%s'", str(result_mul));
+    delete(result_mul);
+    delete(p1);
+    delete(p2);
+}
+
+Test(FloatOperations, multiplication) {
+    Object *p1 = new(Float, 6.0);
+    Object *p2 = new(Float, 7.0);
+    Object *result_mul = multiplication(p1, p2);
+
+    cr_assert_not_null(result_mul, "multiplication result should not be NULL.");
+    cr_assert_str_eq(str(result_mul), "<Float (42.000000)>", 
+        "Expected multiplication result to be '<Float (42.000000)>' but got '%s'", str(result_mul));
+
+    delete(result_mul);
+    delete(p1);
+    delete(p2);
+}
+
+Test(FloatOperations, division)
+{
+    Object *p1 = new(Float, 42.0);
+    Object *p2 = new(Float, 7.0);
+    Object *result_div = division(p1, p2);
+
+    cr_assert_not_null(result_div, "div result should not be NULL.");
+    cr_assert_str_eq(str(result_div), "<Float (6.000000)>", 
+        "expected div result to be '<Float (6.000000)>' but got '%s'", str(result_div));
+
+    delete(result_div);
+    delete(p1);
+    delete(p2);
+}
+
+
+Test(VertexOperations, multiplication)
+{
+    Object *v1 = new(Vertex, 1, 2, 3);
+    Object *v2 = new(Vertex, 4, 5, 6);
+
+    Object *result_mul = multiplication(v1, v2);
+    cr_assert_not_null(result_mul, "multiplication result should not be NULL.");
+    cr_assert_str_eq(str(result_mul), "<Vertex (4, 10, 18)>", 
+        "expected multiplication result to be '<Vertex (4, 10, 18)>' but got '%s'", str(result_mul));
+
+    delete(result_mul);
+    delete(v1);
+    delete(v2);
+}
+
+Test(VertexOperations, division)
+{
+    Object *v1 = new(Vertex, 8, 16, 24);
+    Object *v2 = new(Vertex, 2, 4, 6);
+
+    Object *result_div = division(v1, v2);
+    cr_assert_not_null(result_div, "Division result should not be NULL.");
+    cr_assert_str_eq(str(result_div), "<Vertex (4, 4, 4)>", 
+        "Expected division result to be '<Vertex (4, 4, 4)>' but got '%s'", str(result_div));
+
+    delete(result_div);
+    delete(v1);
+    delete(v2);
+}
+
+Test(PointOperations, multiplication) {
+    Object *p1 = new(Point, 12, 13);
+    Object *p2 = new(Point, 2, 3);
+    Object *result_mul = multiplication(p1, p2);
+
+    cr_assert_not_null(result_mul, "Multiplication result should not be NULL.");
+    cr_assert_str_eq(str(result_mul), "<Point (24, 39)>", 
+        "Expected multiplication result to be '<Point(24, 39)>' but got '%s'", str(result_mul));
+
+    delete(result_mul);
+    delete(p1);
+    delete(p2);
+}
+
+Test(PointOperations, division) {
+    Object *p1 = new(Point, 12, 18);
+    Object *p2 = new(Point, 2, 3);
+    Object *result_div = division(p1, p2);
+
+    cr_assert_not_null(result_div, "Division result should not be NULL.");
+    cr_assert_str_eq(str(result_div), "<Point (6, 6)>", 
+        "Expected division result to be '<Point(6, 6)>' but got '%s'", str(result_div));
+
+    delete(result_div);
+    delete(p1);
+    delete(p2);
+}
+
