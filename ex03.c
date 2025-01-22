@@ -17,7 +17,7 @@ int         main(void)
 
     printf("%s + %s = %s\n", str(p1), str(p2), str(addition(p1, p2)));
     printf("%s - %s = %s\n", str(p1), str(p2), str(subtraction(p1, p2)));
-
+    free;
     Object  *v1 = new(Vertex, 1, 2, 3);
     Object  *v2 = new(Vertex, 4, 5, 6);
 

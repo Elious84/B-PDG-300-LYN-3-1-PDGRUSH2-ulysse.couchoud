@@ -91,7 +91,15 @@ static const Class    *ArrayIterator = (const Class *)&ArrayIteratorDescr;
 
 static void     Array_ctor(ArrayClass *this, va_list *args)
 {
-    /* Fill this function for exercice 05 */
+    this->_size = va_arg(*args, int);
+    this->_type = va_arg(*args, Object *);
+    this->_tab = malloc(this->_type->__size__ * this->_size);
+
+    Object *temp = va_new(this->_type, args);
+    for (int i = 0; i < this->_size; i++) {
+        this->_tab[i] = malloc(this->_type->__size__);
+        memcpy(this->_tab[i], temp, this->_type->__size__);
+    }
 }
 
 static void     Array_dtor(ArrayClass *this)
