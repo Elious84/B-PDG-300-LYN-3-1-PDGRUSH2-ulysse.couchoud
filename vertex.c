@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "vertex.h"
+#include "new.h"
 
 typedef struct
 {
@@ -27,7 +28,6 @@ static void Vertex_ctor(VertexClass *this, va_list *args)
 
 static void Vertex_dtor(VertexClass *this)
 {
-
 }
 
 void create(VertexClass *this, char *buffer)
@@ -61,6 +61,16 @@ static char *Vertex_str(VertexClass *this)
     return buffer;
 }
 
+static Object *Vertex_add(const Object *this1, const Object *this2)
+{
+    return new(Vertex, ((VertexClass *)this1)->x + ((VertexClass *)this2)->x, ((VertexClass *)this1)->y + ((VertexClass *)this2)->y, ((VertexClass *)this1)->z + ((VertexClass *)this2)->z);
+}
+
+static Object *Vertex_sub(const Object *this1, const Object *this2)
+{
+    return new(Vertex, ((VertexClass *)this1)->x - ((VertexClass *)this2)->x, ((VertexClass *)this1)->y - ((VertexClass *)this2)->y, ((VertexClass *)this1)->z - ((VertexClass *)this2)->z);
+}
+
 static const VertexClass _description = {
     {   /* Class struct */
         .__size__ = sizeof(VertexClass),
@@ -68,8 +78,8 @@ static const VertexClass _description = {
         .__ctor__ = (ctor_t)&Vertex_ctor,
         .__dtor__ = (dtor_t)&Vertex_dtor,
         .__str__ = (to_string_t )&Vertex_str,
-        .__add__ = NULL,
-        .__sub__ = NULL,
+        .__add__ = (binary_operator_t)&Vertex_add,
+        .__sub__ = (binary_operator_t)&Vertex_sub,
         .__mul__ = NULL,
         .__div__ = NULL,
         .__eq__ = NULL,
