@@ -17,7 +17,7 @@ typedef struct
 static void Vertex_ctor(VertexClass *this, va_list *args)
 {
     if (!this || !args) {
-        raise("Invalid arguments to constructor");
+        raise("error");
     }
     this->x = va_arg(*args, int);
     this->y = va_arg(*args, int);
@@ -32,13 +32,13 @@ static void Vertex_dtor(VertexClass *this)
 
 static char *Vertex_str(VertexClass *this)
 {
-    if (!this) {
-        raise("Invalid object for string conversion");
+    if (this == NULL) {
+        raise("eror");
         return NULL;
     }
     char *buffer = malloc(128);
-    if (!buffer) {
-        raise("Memory allocation failed");
+    if (buffer == NULL) {
+        raise("error");
         return NULL;
     }
     snprintf(buffer, 128, "<Vertex (%d, %d, %d)>", this->x, this->y, this->z);
