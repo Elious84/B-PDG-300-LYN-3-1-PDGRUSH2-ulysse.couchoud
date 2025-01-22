@@ -126,7 +126,14 @@ static Iterator *Array_end(ArrayClass *this)
 
 static Object   *Array_getitem(ArrayClass *this, ...)
 {
-    /* Fill this function for exercice 05 */
+    va_list ap;
+    va_start(ap, this);
+    size_t index = va_arg(ap, size_t);
+    va_end(ap);
+
+    if (index >= this->_size)
+        raise("Out of range");
+    return (this->_tab[index]);
 }
 
 static void     Array_setitem(ArrayClass *this, ...)
