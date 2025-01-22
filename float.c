@@ -20,7 +20,7 @@ static void Float_ctor(FloatClass *this, va_list *args)
     if (this == NULL || args == NULL) {
         raise("error");
     }
-    this->x = va_arg(*args, float);
+    this->x = va_arg(*args, double);
 }
 
 static void Float_dtor(FloatClass *this)
@@ -32,7 +32,7 @@ static void create_p(FloatClass *this, char *buffer)
     char temp[32];
 
     strcpy(buffer, "<Float (");
-    sprFloatf(temp, "%d", this->x);
+    sprintf(temp, "%f", this->x);
     strcat(buffer, temp);
     strcat(buffer, ")>");
 }
@@ -64,7 +64,13 @@ static Object *Float_sub(const Object *this1, const Object *this2)
 
 static Object *Float_mul(const Object *this1, const Object *this2)
 {
-    return new(Float, ((FloatClass *)this1)->x * ((FloatClass *)this2)->x);
+    float a = ((FloatClass *)this1)->x;
+    float b = ((FloatClass *)this2)->x;
+
+    printf("a : %f\n", a);
+    printf("b : %f\n", b);
+
+    return new(Float, a * b);
 }
 
 static Object *Float_div(const Object *this1, const Object *this2)
