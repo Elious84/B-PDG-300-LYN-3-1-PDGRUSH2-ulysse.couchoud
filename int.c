@@ -34,9 +34,6 @@ void create_p(IntClass *this, char *buffer)
     strcpy(buffer, "<Int (");
     sprintf(temp, "%d", this->x);
     strcat(buffer, temp);
-    strcat(buffer, ", ");
-    sprintf(temp, "%d", this->y);
-    strcat(buffer, temp);
     strcat(buffer, ")>");
 }
 
