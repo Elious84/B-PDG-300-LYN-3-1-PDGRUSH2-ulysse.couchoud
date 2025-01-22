@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include "float.h"
 #include "new.h"
+#include "math.h"
 
 typedef struct
 {
@@ -79,19 +80,24 @@ static Object *Float_div(const Object *this1, const Object *this2)
     return new(Float, ((FloatClass *)this1)->x / ((FloatClass *)this2)->x);
 }
 
-static Object *Float_eq(const Object *this1, const Object *this2)
+static bool Float_eq(const Object *this1, const Object *this2)
 {
-    return new(Float, ((FloatClass *)this1)->x == ((FloatClass *)this2)->x);
+    float tolerance = 0.000001;
+
+    if (fabs(((FloatClass *)this1)->x - ((FloatClass *)this2)->x) < tolerance) {
+        return true;
+    }
+    return false;
 }
 
-static Object *Float_lt(const Object *this1, const Object *this2)
+static bool Float_lt(const Object *this1, const Object *this2)
 {
-    return new(Float, ((FloatClass *)this1)->x < ((FloatClass *)this2)->x);
+    return ((FloatClass *)this1)->x < ((FloatClass *)this2)->x;
 }
 
-static Object *Float_gt(const Object *this1, const Object *this2)
+static bool Float_gt(const Object *this1, const Object *this2)
 {
-    return new(Float, ((FloatClass *)this1)->x > ((FloatClass *)this2)->x);
+    return ((FloatClass *)this1)->x > ((FloatClass *)this2)->x;
 }
 
 static const FloatClass _description = {
