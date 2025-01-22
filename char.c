@@ -19,6 +19,7 @@ static void Char_ctor(CharClass *this, va_list *args)
 {
     if (this == NULL || args == NULL) {
         raise("error");
+        return;
     }
     this->x = va_arg(*args, int);
 }
@@ -54,21 +55,37 @@ static char *Char_str(CharClass *this)
 
 static Object *Char_add(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Char, ((CharClass *)this1)->x + ((CharClass *)this2)->x);
 }
 
 static Object *Char_sub(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Char, ((CharClass *)this1)->x - ((CharClass *)this2)->x);
 }
 
 static Object *Char_mul(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Char, ((CharClass *)this1)->x * ((CharClass *)this2)->x);
 }
 
 static Object *Char_div(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     if (((CharClass *)this2)->x == 0) {
         raise("error");
         return NULL;
@@ -78,16 +95,28 @@ static Object *Char_div(const Object *this1, const Object *this2)
 
 static bool Char_eq(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((CharClass *)this1)->x == ((CharClass *)this2)->x;
 }
 
 static bool Char_lt(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((CharClass *)this1)->x < ((CharClass *)this2)->x;
 }
 
 static bool Char_gt(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((CharClass *)this1)->x > ((CharClass *)this2)->x;
 }
 

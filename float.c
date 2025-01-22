@@ -20,6 +20,7 @@ static void Float_ctor(FloatClass *this, va_list *args)
 {
     if (this == NULL || args == NULL) {
         raise("error");
+        return;
     }
     this->x = va_arg(*args, double);
 }
@@ -55,16 +56,28 @@ static char *Float_str(FloatClass *this)
 
 static Object *Float_add(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Float, ((FloatClass *)this1)->x + ((FloatClass *)this2)->x);
 }
 
 static Object *Float_sub(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Float, ((FloatClass *)this1)->x - ((FloatClass *)this2)->x);
 }
 
 static Object *Float_mul(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     float a = ((FloatClass *)this1)->x;
     float b = ((FloatClass *)this2)->x;
 
@@ -73,6 +86,10 @@ static Object *Float_mul(const Object *this1, const Object *this2)
 
 static Object *Float_div(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     if (((FloatClass *)this2)->x == 0) {
         raise("Division by zero");
         return NULL;
@@ -82,6 +99,10 @@ static Object *Float_div(const Object *this1, const Object *this2)
 
 static bool Float_eq(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     float tolerance = 0.000001;
 
     if (fabs(((FloatClass *)this1)->x - ((FloatClass *)this2)->x) < tolerance) {
@@ -92,11 +113,19 @@ static bool Float_eq(const Object *this1, const Object *this2)
 
 static bool Float_lt(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((FloatClass *)this1)->x < ((FloatClass *)this2)->x;
 }
 
 static bool Float_gt(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((FloatClass *)this1)->x > ((FloatClass *)this2)->x;
 }
 

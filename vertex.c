@@ -20,6 +20,7 @@ static void Vertex_ctor(VertexClass *this, va_list *args)
 {
     if (!this || !args) {
         raise("error");
+        return;
     }
     this->x = va_arg(*args, int);
     this->y = va_arg(*args, int);
@@ -63,21 +64,37 @@ static char *Vertex_str(VertexClass *this)
 
 static Object *Vertex_add(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Vertex, ((VertexClass *)this1)->x + ((VertexClass *)this2)->x, ((VertexClass *)this1)->y + ((VertexClass *)this2)->y, ((VertexClass *)this1)->z + ((VertexClass *)this2)->z);
 }
 
 static Object *Vertex_sub(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Vertex, ((VertexClass *)this1)->x - ((VertexClass *)this2)->x, ((VertexClass *)this1)->y - ((VertexClass *)this2)->y, ((VertexClass *)this1)->z - ((VertexClass *)this2)->z);
 }
 
 static Object *Vertex_mul(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Vertex, ((VertexClass *)this1)->x * ((VertexClass *)this2)->x, ((VertexClass *)this1)->y * ((VertexClass *)this2)->y, ((VertexClass *)this1)->z * ((VertexClass *)this2)->z);
 }
 
 static Object *Vertex_div(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     if (((VertexClass *)this2)->x == 0 || ((VertexClass *)this2)->y == 0 || ((VertexClass *)this2)->z == 0) {
         raise("Division by zero");
         return NULL;
@@ -87,16 +104,28 @@ static Object *Vertex_div(const Object *this1, const Object *this2)
 
 static bool Vertex_eq(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((VertexClass *)this1)->x == ((VertexClass *)this2)->x, ((VertexClass *)this1)->y == ((VertexClass *)this2)->y, ((VertexClass *)this1)->z == ((VertexClass *)this2)->z;
 }
 
 static bool Vertex_lt(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((VertexClass *)this1)->x < ((VertexClass *)this2)->x, ((VertexClass *)this1)->y < ((VertexClass *)this2)->y, ((VertexClass *)this1)->z < ((VertexClass *)this2)->z;
 }
 
 static bool Vertex_gt(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((VertexClass *)this1)->x > ((VertexClass *)this2)->x, ((VertexClass *)this1)->y > ((VertexClass *)this2)->y, ((VertexClass *)this1)->z > ((VertexClass *)this2)->z;
 }
 

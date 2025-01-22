@@ -19,6 +19,7 @@ static void Point_ctor(PointClass *this, va_list *args)
 {
     if (this == NULL || args == NULL) {
         raise("error");
+        return;
     }
     this->x = va_arg(*args, int);
     this->y = va_arg(*args, int);
@@ -58,21 +59,37 @@ static char *Point_str(PointClass *this)
 
 static Object *Point_add(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Point, ((PointClass *)this1)->x + ((PointClass *)this2)->x, ((PointClass *)this1)->y + ((PointClass *)this2)->y);
 }
 
 static Object *Point_sub(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Point, ((PointClass *)this1)->x - ((PointClass *)this2)->x, ((PointClass *)this1)->y - ((PointClass *)this2)->y);
 }
 
 static Object *Point_mul(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Point, ((PointClass *)this1)->x * ((PointClass *)this2)->x, ((PointClass *)this1)->y * ((PointClass *)this2)->y);
 }
 
 static Object *Point_div(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     if (((PointClass *)this2)->x == 0 || ((PointClass *)this2)->y == 0) {
         raise("error");
         return NULL;
@@ -82,16 +99,28 @@ static Object *Point_div(const Object *this1, const Object *this2)
 
 static bool Point_eq(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((PointClass *)this1)->x == ((PointClass *)this2)->x, ((PointClass *)this1)->y == ((PointClass *)this2)->y;
 }
 
 static bool Point_lt(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return Point, ((PointClass *)this1)->x < ((PointClass *)this2)->x, ((PointClass *)this1)->y < ((PointClass *)this2)->y;
 }
 
 static bool Point_gt(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((PointClass *)this1)->x > ((PointClass *)this2)->x, ((PointClass *)this1)->y > ((PointClass *)this2)->y;
 }
 

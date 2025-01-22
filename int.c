@@ -19,6 +19,7 @@ static void Int_ctor(IntClass *this, va_list *args)
 {
     if (this == NULL || args == NULL) {
         raise("error");
+        return;
     }
     this->x = va_arg(*args, int);
 }
@@ -54,21 +55,37 @@ static char *Int_str(IntClass *this)
 
 static Object *Int_add(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Int, ((IntClass *)this1)->x + ((IntClass *)this2)->x);
 }
 
 static Object *Int_sub(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Int, ((IntClass *)this1)->x - ((IntClass *)this2)->x);
 }
 
 static Object *Int_mul(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     return new(Int, ((IntClass *)this1)->x * ((IntClass *)this2)->x);
 }
 
 static Object *Int_div(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return NULL;
+    }
     if (((IntClass *)this2)->x == 0) {
         raise("Division by zero");
         return NULL;
@@ -78,16 +95,28 @@ static Object *Int_div(const Object *this1, const Object *this2)
 
 static bool Int_eq(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((IntClass *)this1)->x == ((IntClass *)this2)->x;
 }
 
 static bool Int_lt(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((IntClass *)this1)->x < ((IntClass *)this2)->x;
 }
 
 static bool Int_gt(const Object *this1, const Object *this2)
 {
+    if (this1 == NULL || this2 == NULL) {
+        raise("error");
+        return false;
+    }
     return ((IntClass *)this1)->x > ((IntClass *)this2)->x;
 }
 
