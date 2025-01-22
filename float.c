@@ -27,7 +27,7 @@ static void Float_dtor(FloatClass *this)
 {
 }
 
-void create_p(FloatClass *this, char *buffer)
+static void create_p(FloatClass *this, char *buffer)
 {
     char temp[32];
 

@@ -27,7 +27,7 @@ static void Int_dtor(IntClass *this)
 {
 }
 
-void create_p(IntClass *this, char *buffer)
+static void create_p(IntClass *this, char *buffer)
 {
     char temp[32];
 

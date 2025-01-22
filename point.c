@@ -28,7 +28,7 @@ static void Point_dtor(PointClass *this)
 {
 }
 
-void create_p(PointClass *this, char *buffer)
+static void create_p(PointClass *this, char *buffer)
 {
     char temp[32];
 

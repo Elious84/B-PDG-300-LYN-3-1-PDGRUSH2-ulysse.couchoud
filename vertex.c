@@ -30,7 +30,7 @@ static void Vertex_dtor(VertexClass *this)
 {
 }
 
-void create(VertexClass *this, char *buffer)
+static void create(VertexClass *this, char *buffer)
 {
     char temp[32];
 
