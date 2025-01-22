@@ -66,6 +66,31 @@ static Object *Point_sub(const Object *this1, const Object *this2)
     return new(Point, ((PointClass *)this1)->x - ((PointClass *)this2)->x, ((PointClass *)this1)->y - ((PointClass *)this2)->y);
 }
 
+static Object *Point_mul(const Object *this1, const Object *this2)
+{
+    return new(Point, ((PointClass *)this1)->x * ((PointClass *)this2)->x, ((PointClass *)this1)->y * ((PointClass *)this2)->y);
+}
+
+static Object *Point_div(const Object *this1, const Object *this2)
+{
+    return new(Point, ((PointClass *)this1)->x / ((PointClass *)this2)->x, ((PointClass *)this1)->y / ((PointClass *)this2)->y);
+}
+
+static Object *Point_eq(const Object *this1, const Object *this2)
+{
+    return new(Point, ((PointClass *)this1)->x == ((PointClass *)this2)->x, ((PointClass *)this1)->y == ((PointClass *)this2)->y);
+}
+
+static Object *Point_lt(const Object *this1, const Object *this2)
+{
+    return new(Point, ((PointClass *)this1)->x < ((PointClass *)this2)->x, ((PointClass *)this1)->y < ((PointClass *)this2)->y);
+}
+
+static Object *Point_gt(const Object *this1, const Object *this2)
+{
+    return new(Point, ((PointClass *)this1)->x > ((PointClass *)this2)->x, ((PointClass *)this1)->y > ((PointClass *)this2)->y);
+}
+
 static const PointClass _description = {
     {   /* Class struct */
         .__size__ = sizeof(PointClass),

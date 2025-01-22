@@ -71,6 +71,31 @@ static Object *Vertex_sub(const Object *this1, const Object *this2)
     return new(Vertex, ((VertexClass *)this1)->x - ((VertexClass *)this2)->x, ((VertexClass *)this1)->y - ((VertexClass *)this2)->y, ((VertexClass *)this1)->z - ((VertexClass *)this2)->z);
 }
 
+static Object *Vertex_mul(const Object *this1, const Object *this2)
+{
+    return new(Vertex, ((VertexClass *)this1)->x * ((VertexClass *)this2)->x, ((VertexClass *)this1)->y * ((VertexClass *)this2)->y, ((VertexClass *)this1)->z * ((VertexClass *)this2)->z);
+}
+
+static Object *Vertex_div(const Object *this1, const Object *this2)
+{
+    return new(Vertex, ((VertexClass *)this1)->x / ((VertexClass *)this2)->x, ((VertexClass *)this1)->y / ((VertexClass *)this2)->y, ((VertexClass *)this1)->z / ((VertexClass *)this2)->z);
+}
+
+static Object *Vertex_eq(const Object *this1, const Object *this2)
+{
+    return new(Vertex, ((VertexClass *)this1)->x == ((VertexClass *)this2)->x, ((VertexClass *)this1)->y == ((VertexClass *)this2)->y, ((VertexClass *)this1)->z == ((VertexClass *)this2)->z);
+}
+
+static Object *Vertex_lt(const Object *this1, const Object *this2)
+{
+    return new(Vertex, ((VertexClass *)this1)->x < ((VertexClass *)this2)->x, ((VertexClass *)this1)->y < ((VertexClass *)this2)->y, ((VertexClass *)this1)->z < ((VertexClass *)this2)->z);
+}
+
+static Object *Vertex_gt(const Object *this1, const Object *this2)
+{
+    return new(Vertex, ((VertexClass *)this1)->x > ((VertexClass *)this2)->x, ((VertexClass *)this1)->y > ((VertexClass *)this2)->y, ((VertexClass *)this1)->z > ((VertexClass *)this2)->z);
+}
+
 static const VertexClass _description = {
     {   /* Class struct */
         .__size__ = sizeof(VertexClass),

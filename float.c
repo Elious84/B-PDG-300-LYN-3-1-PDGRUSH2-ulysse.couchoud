@@ -62,6 +62,30 @@ static Object *Float_sub(const Object *this1, const Object *this2)
     return new(Float, ((FloatClass *)this1)->x - ((FloatClass *)this2)->x);
 }
 
+static Object *Float_mul(const Object *this1, const Object *this2)
+{
+    return new(Float, ((FloatClass *)this1)->x * ((FloatClass *)this2)->x);
+}
+
+static Object *Float_div(const Object *this1, const Object *this2)
+{
+    return new(Float, ((FloatClass *)this1)->x / ((FloatClass *)this2)->x);
+}
+
+static Object *Float_eq(const Object *this1, const Object *this2)
+{
+    return new(Float, ((FloatClass *)this1)->x == ((FloatClass *)this2)->x);
+}
+
+static Object *Float_lt(const Object *this1, const Object *this2)
+{
+    return new(Float, ((FloatClass *)this1)->x < ((FloatClass *)this2)->x);
+}
+
+static Object *Float_gt(const Object *this1, const Object *this2)
+{
+    return new(Float, ((FloatClass *)this1)->x > ((FloatClass *)this2)->x);
+}
 
 static const FloatClass _description = {
     {   /* Class struct */

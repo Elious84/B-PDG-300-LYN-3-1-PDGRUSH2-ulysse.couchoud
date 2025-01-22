@@ -62,6 +62,30 @@ static Object *Char_sub(const Object *this1, const Object *this2)
     return new(Char, ((CharClass *)this1)->x - ((CharClass *)this2)->x);
 }
 
+static Object *Char_mul(const Object *this1, const Object *this2)
+{
+    return new(Char, ((CharClass *)this1)->x * ((CharClass *)this2)->x);
+}
+
+static Object *Char_div(const Object *this1, const Object *this2)
+{
+    return new(Char, ((CharClass *)this1)->x / ((CharClass *)this2)->x);
+}
+
+static Object *Char_eq(const Object *this1, const Object *this2)
+{
+    return new(Char, ((CharClass *)this1)->x == ((CharClass *)this2)->x);
+}
+
+static Object *Char_lt(const Object *this1, const Object *this2)
+{
+    return new(Char, ((CharClass *)this1)->x < ((CharClass *)this2)->x);
+}
+
+static Object *Char_gt(const Object *this1, const Object *this2)
+{
+    return new(Char, ((CharClass *)this1)->x > ((CharClass *)this2)->x);
+}
 
 static const CharClass _description = {
     {   /* Class struct */
