@@ -12,6 +12,6 @@ int main(void)
 {
     Object  *player = new(Player);
 
-    // delete(player);
+    delete(player);
     return (0);
 }
