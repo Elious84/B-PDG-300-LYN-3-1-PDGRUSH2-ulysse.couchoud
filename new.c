@@ -39,9 +39,7 @@ Object *va_new(const Class *class, va_list *ap)
         raise("error");
         return NULL;
     }
-
     memcpy(temp, class, class->__size__);
-
     if (class->__ctor__) {
         class->__ctor__(temp, ap);
     }

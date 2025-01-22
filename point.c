@@ -27,13 +27,24 @@ static void Point_dtor(PointClass *this)
 {
 }
 
-static char *Point_str(PointClass *this) {
-    // PointClass *obj = this;
-    // printf(NULL, 0, "<Point (%d, %d)>", obj->x, obj->y) + 1;
-    // printf(str, size, "<Point (%d, %d)>", obj->x, obj->y);
 
+void create_p(PointClass *this, char *buffer)
+{
+    char temp[32];
+
+    strcpy(buffer, "<Point (");
+    sprintf(temp, "%d", this->x);
+    strcat(buffer, temp);
+    strcat(buffer, ", ");
+    sprintf(temp, "%d", this->y);
+    strcat(buffer, temp);
+    strcat(buffer, ")>");
+}
+
+static char *Point_str(PointClass *this)
+{
     if (this == NULL) {
-        raise("eror");
+        raise("error");
         return NULL;
     }
     char *buffer = malloc(128);
@@ -41,7 +52,7 @@ static char *Point_str(PointClass *this) {
         raise("error");
         return NULL;
     }
-    snprintf(buffer, 128, "<Point (%d, %d)>", this->x, this->y);
+    create_p(this, buffer);
     return buffer;
 }
 

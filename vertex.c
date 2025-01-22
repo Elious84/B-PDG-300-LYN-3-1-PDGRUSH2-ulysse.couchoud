@@ -6,6 +6,7 @@
 */
 
 #include <stdio.h>
+#include <string.h>
 #include "vertex.h"
 
 typedef struct
@@ -29,11 +30,26 @@ static void Vertex_dtor(VertexClass *this)
 
 }
 
+void create(VertexClass *this, char *buffer)
+{
+    char temp[32];
+
+    strcpy(buffer, "<Vertex (");
+    sprintf(temp, "%d", this->x);
+    strcat(buffer, temp);
+    strcat(buffer, ", ");
+    sprintf(temp, "%d", this->y);
+    strcat(buffer, temp);
+    strcat(buffer, ", ");
+    sprintf(temp, "%d", this->z);
+    strcat(buffer, temp);
+    strcat(buffer, ")>");
+}
 
 static char *Vertex_str(VertexClass *this)
 {
     if (this == NULL) {
-        raise("eror");
+        raise("error");
         return NULL;
     }
     char *buffer = malloc(128);
@@ -41,7 +57,7 @@ static char *Vertex_str(VertexClass *this)
         raise("error");
         return NULL;
     }
-    snprintf(buffer, 128, "<Vertex (%d, %d, %d)>", this->x, this->y, this->z);
+    create(this, buffer);
     return buffer;
 }
 
