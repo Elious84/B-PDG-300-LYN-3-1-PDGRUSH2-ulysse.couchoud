@@ -62,6 +62,34 @@ static Object *Int_sub(const Object *this1, const Object *this2)
     return new(Int, ((IntClass *)this1)->x - ((IntClass *)this2)->x);
 }
 
+static Object *Int_mul(const Object *this1, const Object *this2)
+{
+    return new(Int, ((IntClass *)this1)->x * ((IntClass *)this2)->x);
+}
+
+static Object *Int_div(const Object *this1, const Object *this2)
+{
+    if (((IntClass *)this2)->x == 0) {
+        raise("Division by zero");
+        return NULL;
+    }
+    new(Int, ((IntClass *)this1)->x / ((IntClass *)this2)->x);
+}
+
+static bool Int_eq(const Object *this1, const Object *this2)
+{
+    return ((IntClass *)this1)->x == ((IntClass *)this2)->x;
+}
+
+static bool Int_lt(const Object *this1, const Object *this2)
+{
+    return ((IntClass *)this1)->x < ((IntClass *)this2)->x;
+}
+
+static bool Int_gt(const Object *this1, const Object *this2)
+{
+    return ((IntClass *)this1)->x > ((IntClass *)this2)->x;
+}
 
 static const IntClass _description = {
     {   /* Class struct */
